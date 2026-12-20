@@ -1,0 +1,71 @@
+{
+  app: {
+    // 签名配置已脱敏：证书/密钥路径与密码请在本机通过 DevEco Studio「自动签名」重新生成，
+    // 或本地填写后不要提交到仓库。
+    signingConfigs: [
+      {
+        name: 'default',
+        type: 'HarmonyOS',
+        material: {
+          certpath: '<YOUR_CERT_PATH>.cer',
+          keyAlias: 'debugKey',
+          keyPassword: '',
+          profile: '<YOUR_PROFILE_PATH>.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: '<YOUR_STORE_PATH>.p12',
+          storePassword: '',
+        },
+      },
+      {
+        name: 'default_release',
+        type: 'HarmonyOS',
+        material: {
+          certpath: '<YOUR_RELEASE_CERT_PATH>.cer',
+          keyAlias: 'releaseKey',
+          keyPassword: '',
+          profile: '<YOUR_RELEASE_PROFILE_PATH>.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: '<YOUR_RELEASE_STORE_PATH>.p12',
+          storePassword: '',
+        },
+      },
+    ],
+    products: [
+      {
+        name: 'default',
+        signingConfig: 'default',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '6.1.1(24)',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+        },
+      },
+    ],
+    buildModeSet: [
+      {
+        name: 'debug',
+      },
+      {
+        name: 'release',
+      },
+    ],
+  },
+  modules: [
+    {
+      name: 'entry',
+      srcPath: './entry',
+      targets: [
+        {
+          name: 'default',
+          applyToProducts: [
+            'default',
+          ],
+        },
+      ],
+    },
+  ],
+}

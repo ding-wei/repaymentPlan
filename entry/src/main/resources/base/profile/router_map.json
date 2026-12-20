@@ -1,0 +1,19 @@
+{
+  "routerMap": [
+    {
+      "name": "debtDetail",
+      "pageSourceFile": "src/main/ets/pages/DebtDetailPage.ets",
+      "buildFunction": "DebtDetailBuilder"
+    },
+    {
+      "name": "creditCard",
+      "pageSourceFile": "src/main/ets/pages/Index.ets",
+      "buildFunction": "CreditCardPageBuilder"
+    },
+    {
+      "name": "trend",
+      "pageSourceFile": "src/main/ets/pages/TrendPage.ets",
+      "buildFunction": "TrendBuilder"
+    }
+  ]
+}
